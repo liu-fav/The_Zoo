@@ -16,15 +16,7 @@ import java.util.ArrayList;
  *Abstract parent class for all zoo enterprises
  * shared attributes, directories, and methods
  * 
- * TODO: Create the following enterprise subclasses:
- * AnimalCareEnterprise.java
- * VeterinaryServicesEnterprise.Java
- * FacilitiesOperationsEnterprise.java
- * 
- * Each subclass needs to 
- * -extend Enterprise
- * -Call the parent constructor
- * -Support its respective organizations and workflows
+ * Subclasses: AnimalManagement, VeterinaryCare, ZooMaintenance
  * 
  * @author Tyrone Redmond II
  */
@@ -43,9 +35,9 @@ public abstract class Enterprise {
     private WorkQueue workQueue;
     
     public enum EnterpriseType {
-        AnimalCare("Animal Care"),
-        VeterinaryServices("Veterinary Services"),
-        FacilitiesOperations("Facilities and Operations");
+        AnimalCare("Animal Management"),
+        VeterinaryServices("Veterinary Care"),
+        FacilitiesOperations("Zoo Maintenance");
         private final String value;
         private EnterpriseType(String value) {
             this.value = value;

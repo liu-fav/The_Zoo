@@ -27,6 +27,9 @@ public abstract class Role {
         MammalSpecialist("Mammal Specialist"),
         ReptileSpecialist("Reptile Specialist"),
         BirdSpecialist("Bird Specialist"),
+        MammalKeeper("Mammal Keeper"),
+        ReptileKeeper("Reptile Keeper"),
+        BirdKeeper("Bird Keeper"),
         
         //Veterinary Care Enterprise
         Veterinarian("Veterinarian"),

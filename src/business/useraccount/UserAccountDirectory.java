@@ -45,13 +45,15 @@ public class UserAccountDirectory {
     
     //Read User Account
     public UserAccount findUserAccount(String username) {
-        for (UserAccount ua : userAccountList) {
-            
-            if (ua.getUsername().equalsIgnoreCase(username)) {
+        if (username == null) {
+            return null;
         }
-    }
-    return null;
-    
+        for (UserAccount ua : userAccountList) {
+            if (ua.getUsername() != null && ua.getUsername().equalsIgnoreCase(username)) {
+                return ua;
+            }
+        }
+        return null;
     }
     
     //Update User Account
