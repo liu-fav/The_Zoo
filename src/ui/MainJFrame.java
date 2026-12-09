@@ -20,6 +20,9 @@ public class MainJFrame extends javax.swing.JFrame {
      */
     public MainJFrame() {
         initComponents();
+        // userProcessContainer.setLayout(new CardLayout());      
+        userProcessContainer.setLayout(new LoggingCardLayout()); //extending and adding some logging info for cards.
+        
         business = ConfigureABusiness.configure();
         setTitle("Hedgego Zoo Management System");
         setSize(1200,800);
