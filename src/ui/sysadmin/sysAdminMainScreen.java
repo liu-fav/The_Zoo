@@ -28,6 +28,11 @@ public class sysAdminMainScreen extends javax.swing.JPanel {
         this.business = business;
         this.account = account;
         btnLogout.addActionListener(this::btnLogoutActionPerformed);
+        workAreaContainer.setLayout(new ui.LoggingCardLayout());
+        workAreaContainer.add(
+                new sysAdminWorkAreaJPanel(workAreaContainer, business, account),"SystemAdminWorkArea");
+        ((CardLayout) workAreaContainer.getLayout())
+                .show(workAreaContainer, "SystemAdminWorkArea");
         
         //Display authenticated user information
         if (account != null) {
@@ -90,18 +95,18 @@ public class sysAdminMainScreen extends javax.swing.JPanel {
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblZooName)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 618, Short.MAX_VALUE)
                         .addComponent(btnLogout)
                         .addGap(22, 22, 22))))
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(38, 38, 38)
-                        .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 374, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(lblWelcome)))
-                .addGap(0, 39, Short.MAX_VALUE))
+                        .addComponent(lblWelcome))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(38, 38, 38)
+                        .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 722, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -114,8 +119,8 @@ public class sysAdminMainScreen extends javax.swing.JPanel {
                 .addComponent(lblWelcome)
                 .addGap(18, 18, 18)
                 .addComponent(lblRole)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 60, Short.MAX_VALUE)
-                .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(workAreaContainer, javax.swing.GroupLayout.DEFAULT_SIZE, 345, Short.MAX_VALUE)
                 .addGap(33, 33, 33))
         );
     }// </editor-fold>//GEN-END:initComponents
