@@ -5,7 +5,21 @@
 package ui;
 
 import business.Business;
+import business.enterprise.Enterprise;
+import business.network.Network;
+import business.organization.Organization;
+import business.useraccount.UserAccount;
+import java.awt.CardLayout;
 import javax.swing.JPanel;
+import ui.emergencymedical.emergencyMedicalMainScreen;
+import ui.enterprise.enterpriseMainScreen;
+import ui.headzookeeper.headZooKeeperMainScreen;
+import ui.janitorial.janitorialMainScreen;
+import ui.keeper.keeperMainScreen;
+import ui.maintenance.maintenanceMainScreen;
+import ui.specialist.specialistMainScreen;
+import ui.sysadmin.sysAdminMainScreen;
+import ui.veterinarian.veterinarianMainScreen;
 
 /**
  *
@@ -61,9 +75,15 @@ public class LoginScreen extends javax.swing.JPanel {
         lblPassword.setText("Password");
 
         txtPassword.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
+        txtPassword.setText("Zoo@Demo2026");
 
         Login.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         Login.setText("Login");
+        Login.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                LoginActionPerformed(evt);
+            }
+        });
 
         lblFooter.setText("Authorized Personnel Only");
 
@@ -126,6 +146,115 @@ public class LoginScreen extends javax.swing.JPanel {
                         .addGap(40, 40, 40))))
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void LoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LoginActionPerformed
+     String username = txtUsername.getText().trim();
+        String password = new String(txtPassword.getPassword());
+
+        UserAccount account = business.getUserAccountDirectory()
+                .authenticateUser(username, password);
+
+        if (account == null) {
+            searchAccounts:
+            for (Network network : business.getNetworkDirectory().getNetworkList()) {
+                for (Enterprise enterprise
+                        : network.getEnterpriseDirectory().getEnterpriseList()) {
+                    account = enterprise.getUserAccountDirectory()
+                            .authenticateUser(username, password);
+
+                    if (account != null) {
+                        break searchAccounts;
+                    }
+
+                    for (Organization organization
+                            : enterprise.getOrganizationDirectory().getOrganizationList()) {
+                        account = organization.getUserAccountDirectory()
+                                .authenticateUser(username, password);
+
+                        if (account != null) {
+                            break searchAccounts;
+                        }
+                    }
+                }
+            }
+        }
+
+        if (account == null) {
+            System.out.println("Invalid username or password.");
+            return;
+        }
+
+        System.out.println("Role logged in: " + account.getRole());
+        openRoleMainScreen(account);
+    }
+
+    
+     /* Demo logins (all use DEMO_PASSWORD):
+        *   sysadmin, animal.admin, vet.admin, maint.admin, headkeeper,
+        *   mammalspec, reptilespec, birdspec, mammalkeeper1-2, reptilekeeper1-2, birdkeeper1-2,
+        *   vet1-2, emergency1-2, janitor1-2, repair1-2
+        */
+    private void openRoleMainScreen(UserAccount account) {
+        if (account.getRole() == null) {
+            System.out.println("This account has no role assigned.");
+            return;
+        }
+
+        JPanel roleMainScreen = null;
+        String cardName = null;
+
+        switch (account.getRole().getType()) {
+            case SystemAdmin:
+                roleMainScreen = new sysAdminMainScreen(userProcessContainer, business, account);
+                cardName = "SystemAdmin";
+                break;
+            case EnterpriseAdmin:
+                roleMainScreen = new enterpriseMainScreen(userProcessContainer, business, account);
+                cardName = "EnterpriseAdmin";
+                break;
+            case HeadZookeeper:
+                roleMainScreen = new headZooKeeperMainScreen(userProcessContainer, business, account);
+                cardName = "HeadZookeeper";
+                break;
+            case MammalSpecialist:
+            case ReptileSpecialist:
+            case BirdSpecialist:
+                roleMainScreen = new specialistMainScreen(userProcessContainer, business, account);
+                cardName = "SpecialistMainScreen";
+                break;
+            case MammalKeeper:
+            case ReptileKeeper:
+            case BirdKeeper:
+                roleMainScreen = new keeperMainScreen(userProcessContainer, business, account);
+                cardName = "KeeperMainScreen";
+                break;
+            case Veterinarian:
+                roleMainScreen = new veterinarianMainScreen(userProcessContainer, business, account);
+                cardName = "Veterinarian";
+                break;
+            case EmergencyMedical:
+                roleMainScreen = new emergencyMedicalMainScreen(userProcessContainer, business, account);
+                cardName = "EmergencyMedical";
+                break;
+            case JanitorialStaff:
+                roleMainScreen = new janitorialMainScreen(userProcessContainer, business, account);
+                cardName = "JanitorialStaff";
+                break;
+            case MaintenanceWorker:
+                roleMainScreen = new maintenanceMainScreen(userProcessContainer, business, account);
+                cardName = "MaintenanceWorker";
+                break;
+            default:
+                System.out.println("No such role");
+                return;
+        }
+
+        userProcessContainer.add(roleMainScreen, cardName);
+        ((CardLayout) userProcessContainer.getLayout()).show(userProcessContainer, cardName);
+        userProcessContainer.revalidate();
+        userProcessContainer.repaint();
+
+    }//GEN-LAST:event_LoginActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
