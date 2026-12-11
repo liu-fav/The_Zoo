@@ -25,7 +25,7 @@ public class MainScreen extends javax.swing.JPanel {
         this.userProcessContainer = userProcessContainer;
         this.business = business;
         this.account = account;
-        
+
         //Display authenticated user information
         if (account != null) {
             if (account.getEmployee() != null) {
@@ -53,6 +53,7 @@ public class MainScreen extends javax.swing.JPanel {
         lblRole = new javax.swing.JLabel();
         btnLogout = new javax.swing.JButton();
         workAreaContainer = new javax.swing.JPanel();
+        btnCreateWorkRequest = new javax.swing.JButton();
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -75,6 +76,13 @@ public class MainScreen extends javax.swing.JPanel {
 
         workAreaContainer.setLayout(new java.awt.CardLayout());
 
+        btnCreateWorkRequest.setText("Create Work Request");
+        btnCreateWorkRequest.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCreateWorkRequestActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -86,19 +94,20 @@ public class MainScreen extends javax.swing.JPanel {
                         .addComponent(lblRole)
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblZooName)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnLogout)
+                        .addGap(32, 32, 32)
+                        .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 620, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 39, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lblWelcome)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(btnCreateWorkRequest))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lblZooName)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(btnLogout)))
                         .addGap(22, 22, 22))))
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(38, 38, 38)
-                        .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 374, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(lblWelcome)))
-                .addGap(0, 39, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -108,17 +117,39 @@ public class MainScreen extends javax.swing.JPanel {
                     .addComponent(lblZooName)
                     .addComponent(btnLogout))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(lblWelcome)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblWelcome)
+                    .addComponent(btnCreateWorkRequest))
                 .addGap(18, 18, 18)
                 .addComponent(lblRole)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 60, Short.MAX_VALUE)
-                .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 53, Short.MAX_VALUE)
+                .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 420, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(33, 33, 33))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnCreateWorkRequestActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateWorkRequestActionPerformed
+        for (java.awt.Component card : workAreaContainer.getComponents()) {
+            if ("WorkRequestMainScreen".equals(card.getName())) {
+                ((java.awt.CardLayout) workAreaContainer.getLayout())
+                        .show(workAreaContainer, "WorkRequestMainScreen");
+                return;
+            }
+        }
+
+        WorkRequestMainScreen requestMainScreen =
+                new WorkRequestMainScreen(workAreaContainer, business, account, null);
+        requestMainScreen.setName("WorkRequestMainScreen");
+        workAreaContainer.add(requestMainScreen, "WorkRequestMainScreen");
+        ((java.awt.CardLayout) workAreaContainer.getLayout())
+                .show(workAreaContainer, "WorkRequestMainScreen");
+        workAreaContainer.revalidate();
+        workAreaContainer.repaint();
+    }//GEN-LAST:event_btnCreateWorkRequestActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCreateWorkRequest;
     private javax.swing.JButton btnLogout;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblRole;

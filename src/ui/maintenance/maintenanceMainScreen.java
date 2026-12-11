@@ -4,7 +4,6 @@
  */
 package ui.maintenance;
 
-import ui.sysadmin.*;
 import ui.*;
 import business.Business;
 import business.useraccount.UserAccount;
@@ -29,8 +28,13 @@ public class maintenanceMainScreen extends javax.swing.JPanel {
         this.business = business;
         this.account = account;
         btnLogout.addActionListener(this::btnLogoutActionPerformed);
+
+        maintenanceWorkAreaJPanel workArea =
+                new maintenanceWorkAreaJPanel(workAreaContainer, business, account);
+        workArea.setName("MaintenanceWorkArea");
+        workAreaContainer.add(workArea, "MaintenanceWorkArea");
+        ((CardLayout) workAreaContainer.getLayout()).show(workAreaContainer, "MaintenanceWorkArea");
         
-        //Display authenticated user information
         if (account != null) {
             if (account.getEmployee() != null) {
                 lblWelcome.setText("Welcome, " + account.getEmployee().getName());                
@@ -98,7 +102,7 @@ public class maintenanceMainScreen extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(38, 38, 38)
-                        .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 374, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 620, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(lblWelcome)))
@@ -116,7 +120,7 @@ public class maintenanceMainScreen extends javax.swing.JPanel {
                 .addGap(18, 18, 18)
                 .addComponent(lblRole)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 60, Short.MAX_VALUE)
-                .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 420, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(33, 33, 33))
         );
     }// </editor-fold>//GEN-END:initComponents

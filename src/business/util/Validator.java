@@ -1,10 +1,13 @@
 package business.util;
 
+import java.awt.Component;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.regex.Pattern;
+import javax.swing.JOptionPane;
 
 /**
- * Central place for form validation, so every JPanel validates the same way.
- * Each method is null-safe and returns false instead of throwing.
+ * Central place for form validation and validation feedback.
  */
 public final class Validator {
 
@@ -21,6 +24,52 @@ public final class Validator {
 
     public static boolean isNotBlank(String s) {
         return s != null && !s.trim().isEmpty();
+    }
+
+    public static String requiredText(String value) {
+        return isNotBlank(value) ? value.trim() : null;
+    }
+
+    public static void showValidationError(Component parent, String message, String title) {
+        JOptionPane.showMessageDialog(parent, message, title, JOptionPane.WARNING_MESSAGE);
+    }
+
+    public static LocalDate parseLocalDate(String value) {
+        String text = requiredText(value);
+        if (text == null) {
+            return null;
+        }
+        try {
+            return LocalDate.parse(text);
+        } catch (DateTimeParseException exception) {
+            return null;
+        }
+    }
+
+    public static Integer parsePositiveInteger(String value) {
+        String text = requiredText(value);
+        if (text == null) {
+            return null;
+        }
+        try {
+            int parsedValue = Integer.parseInt(text);
+            return parsedValue > 0 ? parsedValue : null;
+        } catch (NumberFormatException exception) {
+            return null;
+        }
+    }
+
+    public static Double parseNonNegativeDouble(String value) {
+        String text = requiredText(value);
+        if (text == null) {
+            return null;
+        }
+        try {
+            double parsedValue = Double.parseDouble(text);
+            return Double.isFinite(parsedValue) && parsedValue >= 0 ? parsedValue : null;
+        } catch (NumberFormatException exception) {
+            return null;
+        }
     }
 
     public static boolean isValidEmail(String s) {
