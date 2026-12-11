@@ -29,10 +29,8 @@ public class sysAdminMainScreen extends javax.swing.JPanel {
         this.account = account;
         btnLogout.addActionListener(this::btnLogoutActionPerformed);
         workAreaContainer.setLayout(new ui.LoggingCardLayout());
-        workAreaContainer.add(
-                new sysAdminWorkAreaJPanel(workAreaContainer, business, account),"SystemAdminWorkArea");
-        ((CardLayout) workAreaContainer.getLayout())
-                .show(workAreaContainer, "SystemAdminWorkArea");
+        workAreaContainer.add(new sysAdminWorkAreaJPanel(workAreaContainer, business, account),"SystemAdminWorkArea");
+        ((CardLayout) workAreaContainer.getLayout()).show(workAreaContainer, "SystemAdminWorkArea");
         
         //Display authenticated user information
         if (account != null) {
@@ -104,7 +102,7 @@ public class sysAdminMainScreen extends javax.swing.JPanel {
                         .addContainerGap()
                         .addComponent(lblWelcome))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(38, 38, 38)
+                        .addGap(27, 27, 27)
                         .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 722, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(0, 0, Short.MAX_VALUE))
         );
@@ -119,9 +117,9 @@ public class sysAdminMainScreen extends javax.swing.JPanel {
                 .addComponent(lblWelcome)
                 .addGap(18, 18, 18)
                 .addComponent(lblRole)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(workAreaContainer, javax.swing.GroupLayout.DEFAULT_SIZE, 345, Short.MAX_VALUE)
-                .addGap(33, 33, 33))
+                .addGap(39, 39, 39))
         );
     }// </editor-fold>//GEN-END:initComponents
 

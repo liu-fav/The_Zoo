@@ -37,6 +37,11 @@ public class Employee {
         this.email= email;
     }
     
+    public String getEmail() {
+        return email;
+    }
+    
+    
     public int getAge() {
         return age;
     }

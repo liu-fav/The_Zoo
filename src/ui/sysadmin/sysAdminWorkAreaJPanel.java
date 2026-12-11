@@ -11,6 +11,7 @@
 package ui.sysadmin;
 import business.Business;
 import business.useraccount.UserAccount;
+import java.awt.CardLayout;
 import javax.swing.JPanel;
 
 
@@ -20,24 +21,34 @@ import javax.swing.JPanel;
  */
 public class sysAdminWorkAreaJPanel extends javax.swing.JPanel {
 
-    javax.swing.JPanel CardSequencePanel;
-
-
-    /**
-     * Creates new form UnitRiskWorkArea
-     */
-    UserAccount useraccount;
-    Business business;
+    private final JPanel CardSequencePanel;
+    private final UserAccount useraccount;
+    private final Business business;
     
     public sysAdminWorkAreaJPanel(JPanel workAreaContainer, Business business, UserAccount account) {
-        this.useraccount = useraccount;
+        this.useraccount = account;
         this.business = business;
         this.CardSequencePanel = workAreaContainer;
 
         initComponents();
 
     }
-    
+
+    private void openCard(String cardName, JPanel panel) {
+        for (java.awt.Component card : CardSequencePanel.getComponents()) {
+            if (cardName.equals(card.getName())) {
+                ((CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, cardName);
+                return;
+            }
+        }
+
+        panel.setName(cardName);
+        CardSequencePanel.add(panel, cardName);
+        ((CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, cardName);
+        CardSequencePanel.revalidate();
+        CardSequencePanel.repaint();
+    }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -142,28 +153,37 @@ public class sysAdminWorkAreaJPanel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnNetworkAdministrationIdentifyResourceAssetsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNetworkAdministrationIdentifyResourceAssetsActionPerformed
-        // TODO add your handling code here:
-  /*      ManageUserAccountsJPanel aos = new ManageUserAccountsJPanel(department, CardSequencePanel);
-        CardSequencePanel.add("ManageVulns", aos);
-        ((java.awt.CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
-*/
+        for (java.awt.Component card : CardSequencePanel.getComponents()) {
+            if ("NetworkAdministration".equals(card.getName()) && card instanceof sysAdminNetworkAdministrationJPanel) {
+                ((sysAdminNetworkAdministrationJPanel) card).refreshTable();
+                ((CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, "NetworkAdministration");
+                return;
+            }
+        }
+        openCard("NetworkAdministration",new sysAdminNetworkAdministrationJPanel(CardSequencePanel, business, useraccount));
     }//GEN-LAST:event_btnNetworkAdministrationIdentifyResourceAssetsActionPerformed
 
     private void btnSystemAdminAccountsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSystemAdminAccountsActionPerformed
-        // TODO add your handling code here:
-
+        openCard("SystemAdminAccounts", new sysAdminSystemAdminAccountsJPanel(CardSequencePanel, business, useraccount));
 
     }//GEN-LAST:event_btnSystemAdminAccountsActionPerformed
 
     private void btnEnterpriseAdministrationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterpriseAdministrationActionPerformed
-        // TODO add your handling code here:
-
+        openCard("EnterpriseAdministration",new sysAdminEnterpriseAdministrationJPanel(CardSequencePanel, business, useraccount));
 
     }//GEN-LAST:event_btnEnterpriseAdministrationActionPerformed
 
     private void btnSystemReportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSystemReportsActionPerformed
-
-
+        for (java.awt.Component card : CardSequencePanel.getComponents()) {
+            if ("SystemReports".equals(card.getName())
+                    && card instanceof sysAdminViewReportsJPanel) {
+                ((sysAdminViewReportsJPanel) card).refreshTable();
+                ((CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, "SystemReports");
+                return;
+            }
+        }
+        openCard("SystemReports",
+                new sysAdminViewReportsJPanel(CardSequencePanel, business));
     }//GEN-LAST:event_btnSystemReportsActionPerformed
 
 
