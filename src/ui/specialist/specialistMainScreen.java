@@ -30,6 +30,11 @@ public class specialistMainScreen extends javax.swing.JPanel {
         this.account = account;
         btnLogout.addActionListener(this::btnLogoutActionPerformed);
         
+        specialistWorkAreaJPanel workArea = new specialistWorkAreaJPanel(workAreaContainer, business, account);
+        workArea.setName("SpecialistWorkArea");
+        workAreaContainer.add(workArea, "SpecialistWorkArea");
+        ((CardLayout) workAreaContainer.getLayout()).show(workAreaContainer, "SpecialistWorkArea");
+        
         //Display authenticated user information
         if (account != null) {
             if (account.getEmployee() != null) {
@@ -98,7 +103,7 @@ public class specialistMainScreen extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(38, 38, 38)
-                        .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 374, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 620, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(lblWelcome)))
@@ -116,7 +121,7 @@ public class specialistMainScreen extends javax.swing.JPanel {
                 .addGap(18, 18, 18)
                 .addComponent(lblRole)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 60, Short.MAX_VALUE)
-                .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 420, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(33, 33, 33))
         );
     }// </editor-fold>//GEN-END:initComponents
