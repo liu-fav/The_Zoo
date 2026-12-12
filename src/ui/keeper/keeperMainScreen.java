@@ -30,6 +30,11 @@ public class keeperMainScreen extends javax.swing.JPanel {
         this.account = account;
         btnLogout.addActionListener(this::btnLogoutActionPerformed);
         
+        keeperWorkAreaJPanel workArea = new keeperWorkAreaJPanel(workAreaContainer, business, account);
+        workArea.setName("KeeperWorkARea");
+        workAreaContainer.add(workArea, "KeeperWorkArea");
+        ((CardLayout) workAreaContainer.getLayout()).show(workAreaContainer, "KeeperWorkArea");
+        
         //Display authenticated user information
         if (account != null) {
             if (account.getEmployee() != null) {
