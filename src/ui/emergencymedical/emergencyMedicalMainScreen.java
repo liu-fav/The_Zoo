@@ -29,6 +29,12 @@ public class emergencyMedicalMainScreen extends javax.swing.JPanel {
         this.business = business;
         this.account = account;
         btnLogout.addActionListener(this::btnLogoutActionPerformed);
+
+        emergencyMedicalWorkAreaJPanel workArea =
+                new emergencyMedicalWorkAreaJPanel(workAreaContainer, business, account);
+        workArea.setName("EmergencyMedicalWorkArea");
+        workAreaContainer.add(workArea, "EmergencyMedicalWorkArea");
+        ((CardLayout) workAreaContainer.getLayout()).show(workAreaContainer, "EmergencyMedicalWorkArea");
         
         //Display authenticated user information
         if (account != null) {
@@ -98,7 +104,7 @@ public class emergencyMedicalMainScreen extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(38, 38, 38)
-                        .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 374, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 620, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(lblWelcome)

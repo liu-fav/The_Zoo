@@ -29,6 +29,11 @@ public class veterinarianMainScreen extends javax.swing.JPanel {
         this.business = business;
         this.account = account;
         btnLogout.addActionListener(this::btnLogoutActionPerformed);
+
+        veternarianWorkAreaJPanel workArea = new veternarianWorkAreaJPanel(workAreaContainer, business, account);
+        workArea.setName("VeterinarianWorkArea");
+        workAreaContainer.add(workArea, "VeterinarianWorkArea");
+        ((CardLayout) workAreaContainer.getLayout()).show(workAreaContainer, "VeterinarianWorkArea");
         
         //Display authenticated user information
         if (account != null) {
@@ -99,12 +104,12 @@ public class veterinarianMainScreen extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(38, 38, 38)
-                        .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 374, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(lblWelcome)))
-                .addGap(0, 39, Short.MAX_VALUE))
+                        .addComponent(lblWelcome))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(38, 38, 38)
+                        .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 919, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(0, 65, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
