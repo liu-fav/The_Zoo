@@ -6,6 +6,7 @@ import business.enterprise.Enterprise;
 import business.organization.MaintenanceOrganization;
 import business.organization.Organization;
 import business.useraccount.UserAccount;
+import business.workqueue.RepairRequest;
 import business.workqueue.RequestStatus;
 import business.workqueue.WorkRequest;
 import java.awt.CardLayout;
@@ -38,9 +39,13 @@ public class maintenanceViewQueueJPanel extends javax.swing.JPanel {
     public void refreshTable() {
         DefaultTableModel model = (DefaultTableModel) UserAccountTable.getModel();
         if ("COMPLETED".equals(queueView)) {
-            model.setColumnIdentifiers(new Object[] {"Request ID", "Date Completed", "Details", "Status", "Assigned"});
+            model.setColumnIdentifiers(new Object[] {
+                "Request ID", "Date Completed", "Details", "Priority", "Estimated Cost", "Exhibit", "Status", "Assigned"
+            });
         } else {
-            model.setColumnIdentifiers(new Object[] {"Request ID", "Date Requested", "Details", "Status", "Assigned"});
+            model.setColumnIdentifiers(new Object[] {
+                "Request ID", "Date Requested", "Details", "Priority", "Estimated Cost", "Exhibit", "Status", "Assigned"
+            });
         }
         model.setRowCount(0);
 
@@ -96,10 +101,24 @@ public class maintenanceViewQueueJPanel extends javax.swing.JPanel {
                 taskDate = request.getRequestDate() == null ? "" : request.getRequestDate().toString();
             }
 
+            String priority = "";
+            String estimatedCost = "";
+            String exhibit = "";
+            if (request instanceof RepairRequest) {
+                RepairRequest repairRequest = (RepairRequest) request;
+                priority = repairRequest.getPriority() == null ? "" : repairRequest.getPriority().toString();
+                estimatedCost = Double.toString(repairRequest.getEstimatedCost());
+                exhibit = repairRequest.getExhibit() == null || repairRequest.getExhibit().getName() == null
+                        ? "" : repairRequest.getExhibit().getName();
+            }
+
             model.addRow(new Object[] {
                 request.getRequestId(),
                 taskDate,
                 request.getMessage() == null ? "" : request.getMessage(),
+                priority,
+                estimatedCost,
+                exhibit,
                 request.getStatus() == null ? "" : request.getStatus().toString(),
                 request.getReciever() == null ? "" : request.getReciever().getUsername()
             });
@@ -108,17 +127,14 @@ public class maintenanceViewQueueJPanel extends javax.swing.JPanel {
     }
 
     private void updateActionButtons() {
-        WorkRequest request = getSelectedOrganizationRequest();
-        boolean canModifyOrganizationQueue = "ORGANIZATION".equals(queueView)
-                && useraccount != null;
+        WorkRequest request = getSelectedRequest();
+        boolean canModifyOrganizationQueue = "ORGANIZATION".equals(queueView) && useraccount != null;
+        boolean canCompleteTask = canModifyOrganizationQueue || ("ASSIGNED".equals(queueView) && useraccount != null);
         btnTakeTask.setEnabled(canModifyOrganizationQueue && isTakeable(request));
-        btnCompleteTask.setEnabled(canModifyOrganizationQueue && isTaken(request));
+        btnCompleteTask.setEnabled(canCompleteTask && isTaken(request));
     }
 
-    private WorkRequest getSelectedOrganizationRequest() {
-        if (maintenanceOrganization == null) {
-            return null;
-        }
+    private WorkRequest getSelectedRequest() {
         int selectedRow = UserAccountTable.getSelectedRow();
         if (selectedRow < 0) {
             return null;
@@ -128,8 +144,14 @@ public class maintenanceViewQueueJPanel extends javax.swing.JPanel {
         if (!(requestId instanceof Integer)) {
             return null;
         }
-        return maintenanceOrganization.getWorkQueue().findWorkRequest((Integer) requestId);
+
+        
+        if ("ORGANIZATION".equals(queueView)) {
+            return maintenanceOrganization == null ? null : maintenanceOrganization.getWorkQueue().findWorkRequest((Integer) requestId);
+        }
+        return useraccount == null ? null : useraccount.getWorkQueue().findWorkRequest((Integer) requestId);
     }
+    
 
     private boolean isTakeable(WorkRequest request) {
         return request != null&& request.getStatus() == RequestStatus.PENDING && request.getReciever() == null;
@@ -188,14 +210,15 @@ public class maintenanceViewQueueJPanel extends javax.swing.JPanel {
 
             },
             new String [] {
-                "Request ID", "Date Requested", "Details", "Status", "Assigned"
+                "Request ID", "Date Requested", "Details", "Priority", "Estimated Cost", "Exhibit", "Status", "Assigned"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class,
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false
+                false, false, false, false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -236,8 +259,8 @@ public class maintenanceViewQueueJPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_BackActionPerformed
 
     private void btnCompleteTaskActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCompleteTaskActionPerformed
-        WorkRequest request = getSelectedOrganizationRequest();
-        if (!isTaken(request) || !"ORGANIZATION".equals(queueView)) {
+        WorkRequest request = getSelectedRequest();
+        if (!isTaken(request) || (!"ORGANIZATION".equals(queueView) && !"ASSIGNED".equals(queueView))) {
             JOptionPane.showMessageDialog(this,"Select a task assigned to you before it was completed.","Task Not Assigned", JOptionPane.WARNING_MESSAGE);
             updateActionButtons();
             return;
@@ -249,7 +272,7 @@ public class maintenanceViewQueueJPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_btnCompleteTaskActionPerformed
 
     private void btnTakeTaskActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTakeTaskActionPerformed
-        WorkRequest request = getSelectedOrganizationRequest();
+        WorkRequest request = getSelectedRequest();
         if (!isTakeable(request) || !"ORGANIZATION".equals(queueView) || useraccount == null) {
             JOptionPane.showMessageDialog(this,"Select a pending, unassigned task to take.","Task Unavailable", JOptionPane.WARNING_MESSAGE);
             updateActionButtons();

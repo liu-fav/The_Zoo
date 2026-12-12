@@ -6,6 +6,8 @@ import business.enterprise.Enterprise;
 import business.organization.JanitorialOrganization;
 import business.organization.Organization;
 import business.useraccount.UserAccount;
+import business.workqueue.ExhibitCleaningRequest;
+import business.workqueue.QuarantineSanitationRequest;
 import business.workqueue.RequestStatus;
 import business.workqueue.WorkRequest;
 import java.awt.CardLayout;
@@ -38,9 +40,13 @@ public class janitorialViewQueueJPanel extends javax.swing.JPanel {
     public void refreshTable() {
         DefaultTableModel model = (DefaultTableModel) UserAccountTable.getModel();
         if ("COMPLETED".equals(queueView)) {
-            model.setColumnIdentifiers(new Object[] {"Request ID", "Date Completed", "Details", "Status", "Assigned"});
+            model.setColumnIdentifiers(new Object[] {
+                "Request ID", "Date Completed", "Details", "Cleaning Type", "Priority", "Exhibit/Area", "Status", "Assigned"
+            });
         } else {
-            model.setColumnIdentifiers(new Object[] {"Request ID", "Date Requested", "Details", "Status", "Assigned"});
+            model.setColumnIdentifiers(new Object[] {
+                "Request ID", "Date Requested", "Details", "Cleaning Type", "Priority", "Exhibit/Area", "Status", "Assigned"
+            });
         }
         model.setRowCount(0);
 
@@ -96,10 +102,26 @@ public class janitorialViewQueueJPanel extends javax.swing.JPanel {
                 taskDate = request.getRequestDate() == null ? "" : request.getRequestDate().toString();
             }
 
+            String cleaningType = "";
+            String priority = "";
+            String exhibitArea = "";
+            if (request instanceof ExhibitCleaningRequest) {
+                ExhibitCleaningRequest cleaningRequest = (ExhibitCleaningRequest) request;
+                cleaningType = cleaningRequest.getCleaningType() == null ? "" : cleaningRequest.getCleaningType();
+                priority = cleaningRequest.getPriority() == null ? "" : cleaningRequest.getPriority().toString();
+                exhibitArea = cleaningRequest.getExhibit() == null || cleaningRequest.getExhibit().getName() == null ? "" : cleaningRequest.getExhibit().getName();
+            } else if (request instanceof QuarantineSanitationRequest) {
+                QuarantineSanitationRequest sanitationRequest = (QuarantineSanitationRequest) request;
+                exhibitArea = sanitationRequest.getArea() == null ? "" : sanitationRequest.getArea();
+            }
+
             model.addRow(new Object[] {
                 request.getRequestId(),
                 taskDate,
                 request.getMessage() == null ? "" : request.getMessage(),
+                cleaningType,
+                priority,
+                exhibitArea,
                 request.getStatus() == null ? "" : request.getStatus().toString(),
                 request.getReciever() == null ? "" : request.getReciever().getUsername()
             });
@@ -108,16 +130,15 @@ public class janitorialViewQueueJPanel extends javax.swing.JPanel {
     }
 
     private void updateActionButtons() {
-        WorkRequest request = getSelectedOrganizationRequest();
+        WorkRequest request = getSelectedRequest();
         boolean canModifyOrganizationQueue = "ORGANIZATION".equals(queueView) && useraccount != null;
+        boolean canCompleteTask = canModifyOrganizationQueue || ("ASSIGNED".equals(queueView) && useraccount != null);
         btnTakeTask.setEnabled(canModifyOrganizationQueue && isTakeable(request));
-        btnCompleteTask.setEnabled(canModifyOrganizationQueue && isTaken(request));
+        btnCompleteTask.setEnabled(canCompleteTask && isTaken(request));
     }
 
-    private WorkRequest getSelectedOrganizationRequest() {
-        if (janitorialOrganization == null) {
-            return null;
-        }
+
+    private WorkRequest getSelectedRequest() {
         int selectedRow = UserAccountTable.getSelectedRow();
         if (selectedRow < 0) {
             return null;
@@ -127,7 +148,10 @@ public class janitorialViewQueueJPanel extends javax.swing.JPanel {
         if (!(requestId instanceof Integer)) {
             return null;
         }
-        return janitorialOrganization.getWorkQueue().findWorkRequest((Integer) requestId);
+        if ("ORGANIZATION".equals(queueView)) {
+            return janitorialOrganization == null ? null : janitorialOrganization.getWorkQueue().findWorkRequest((Integer) requestId);
+        }
+        return useraccount == null ? null : useraccount.getWorkQueue().findWorkRequest((Integer) requestId);
     }
 
     private boolean isTakeable(WorkRequest request) {
@@ -187,14 +211,15 @@ public class janitorialViewQueueJPanel extends javax.swing.JPanel {
 
             },
             new String [] {
-                "Request ID", "Date Requested", "Details", "Status", "Assigned"
+                "Request ID", "Date Requested", "Details", "Cleaning Type", "Priority", "Exhibit/Area", "Status", "Assigned"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class,
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false
+                false, false, false, false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -209,7 +234,7 @@ public class janitorialViewQueueJPanel extends javax.swing.JPanel {
         jScrollPane1.setViewportView(UserAccountTable);
 
         add(jScrollPane1);
-        jScrollPane1.setBounds(30, 70, 560, 280);
+        jScrollPane1.setBounds(30, 70, 680, 280);
 
         btnCompleteTask.setText("Complete Task");
         btnCompleteTask.addActionListener(new java.awt.event.ActionListener() {
@@ -235,8 +260,8 @@ public class janitorialViewQueueJPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_BackActionPerformed
 
     private void btnCompleteTaskActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCompleteTaskActionPerformed
-        WorkRequest request = getSelectedOrganizationRequest();
-        if (!isTaken(request) || !"ORGANIZATION".equals(queueView)) {
+        WorkRequest request = getSelectedRequest();
+        if (!isTaken(request) || (!"ORGANIZATION".equals(queueView) && !"ASSIGNED".equals(queueView))) {
             JOptionPane.showMessageDialog(this,"Select a task assigned to you before it was completed.","Task Not Assigned", JOptionPane.WARNING_MESSAGE);
             updateActionButtons();
             return;
@@ -248,7 +273,7 @@ public class janitorialViewQueueJPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_btnCompleteTaskActionPerformed
 
     private void btnTakeTaskActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTakeTaskActionPerformed
-        WorkRequest request = getSelectedOrganizationRequest();
+        WorkRequest request = getSelectedRequest();
         if (!isTakeable(request) || !"ORGANIZATION".equals(queueView) || useraccount == null) {
             JOptionPane.showMessageDialog(this,"Select a pending, unassigned task to take.","Task Unavailable", JOptionPane.WARNING_MESSAGE);
             updateActionButtons();
