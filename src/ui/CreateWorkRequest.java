@@ -65,7 +65,7 @@ public class CreateWorkRequest extends javax.swing.JPanel {
         } else if (requestType.equals("Specialist Assignment")) {
             addTypeField("Animal", createAnimalCombo());
             addPriorityField();
-            addDateField("Due");
+            addDateField("Due Date");
         } else if (requestType.equals("Emergency Escalation")) {
             addTypeField("Animal", createAnimalCombo());
             addTextField("Clinical Summary");
