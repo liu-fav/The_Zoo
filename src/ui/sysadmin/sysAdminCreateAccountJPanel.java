@@ -7,6 +7,10 @@ package ui.sysadmin;
 
 import business.Business;
 import business.employee.Employee;
+import business.enterprise.Enterprise;
+import business.network.Network;
+import business.organization.Organization;
+import business.role.EnterpriseAdmin;
 import business.role.SystemAdmin;
 import business.useraccount.UserAccount;
 import business.util.Validator;
@@ -22,14 +26,30 @@ public class sysAdminCreateAccountJPanel extends javax.swing.JPanel {
 
     private JPanel CardSequencePanel;
     private Business business;
-    private sysAdminSystemAdminAccountsJPanel accountsPanel;
+    private Runnable refreshAccountsPanel;
+    private String previousCardName;
 
     public sysAdminCreateAccountJPanel(JPanel cardSequencePanel, Business business,
             sysAdminSystemAdminAccountsJPanel accountsPanel) {
+        this(cardSequencePanel, business, accountsPanel::refreshTable,
+                accountsPanel.getName(), "System Administrator");
+    }
+
+    public sysAdminCreateAccountJPanel(JPanel cardSequencePanel, Business business,
+            sysAdminEnterpriseAdminAccountsJPanel accountsPanel) {
+        this(cardSequencePanel, business, accountsPanel::refreshTable,accountsPanel.getName(), "Enterprise");
+    }
+
+    private sysAdminCreateAccountJPanel(JPanel cardSequencePanel, Business business, Runnable refreshAccountsPanel, String previousCardName, String initialRole) {
         this.CardSequencePanel = cardSequencePanel;
         this.business = business;
-        this.accountsPanel = accountsPanel;
+        this.refreshAccountsPanel = refreshAccountsPanel;
+        this.previousCardName = previousCardName;
         initComponents();
+        populateEnterpriseChoices();
+        cmbRole.addActionListener(evt -> updateEnterpriseSelection());
+        cmbRole.setSelectedItem(initialRole);
+        updateEnterpriseSelection();
     }
 
 
@@ -58,9 +78,12 @@ public class sysAdminCreateAccountJPanel extends javax.swing.JPanel {
         lblPassword = new javax.swing.JLabel();
         lblConfirmPassword = new javax.swing.JLabel();
         lblRole = new javax.swing.JLabel();
-        lblRoleValue = new javax.swing.JLabel();
+        cmbRole = new javax.swing.JComboBox<>();
+        lblEnterprise = new javax.swing.JLabel();
+        cmbEnterprise = new javax.swing.JComboBox<>();
 
         setBackground(new java.awt.Color(0, 153, 153));
+        setPreferredSize(new java.awt.Dimension(800, 400));
         setLayout(null);
 
         Back.setText("<< Back");
@@ -70,7 +93,7 @@ public class sysAdminCreateAccountJPanel extends javax.swing.JPanel {
             }
         });
         add(Back);
-        Back.setBounds(50, 380, 150, 23);
+        Back.setBounds(520, 220, 150, 23);
 
         jLabel2.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         jLabel2.setText("Create Account");
@@ -84,13 +107,13 @@ public class sysAdminCreateAccountJPanel extends javax.swing.JPanel {
             }
         });
         add(btnUpdate);
-        btnUpdate.setBounds(250, 380, 130, 23);
+        btnUpdate.setBounds(530, 180, 130, 23);
 
         lblEmployeeName.setText("Employee Name");
         add(lblEmployeeName);
         lblEmployeeName.setBounds(130, 90, 120, 16);
         add(txtConfirmPassword);
-        txtConfirmPassword.setBounds(260, 290, 170, 22);
+        txtConfirmPassword.setBounds(260, 300, 170, 30);
 
         lblAge.setText("Age");
         add(lblAge);
@@ -100,15 +123,15 @@ public class sysAdminCreateAccountJPanel extends javax.swing.JPanel {
         add(lblEmail);
         lblEmail.setBounds(150, 130, 100, 16);
         add(txtEmployeeName);
-        txtEmployeeName.setBounds(260, 90, 170, 22);
+        txtEmployeeName.setBounds(260, 90, 170, 30);
         add(txtEmail);
-        txtEmail.setBounds(260, 130, 170, 22);
+        txtEmail.setBounds(260, 130, 170, 30);
         add(txtAge);
-        txtAge.setBounds(260, 170, 170, 22);
+        txtAge.setBounds(260, 170, 170, 30);
         add(txtUsername);
-        txtUsername.setBounds(260, 220, 170, 22);
+        txtUsername.setBounds(260, 220, 170, 30);
         add(txtPassword);
-        txtPassword.setBounds(260, 260, 170, 22);
+        txtPassword.setBounds(260, 260, 170, 30);
 
         lblUsername.setText("Username");
         add(lblUsername);
@@ -120,19 +143,28 @@ public class sysAdminCreateAccountJPanel extends javax.swing.JPanel {
 
         lblConfirmPassword.setText("Confirm Password");
         add(lblConfirmPassword);
-        lblConfirmPassword.setBounds(140, 290, 110, 16);
+        lblConfirmPassword.setBounds(140, 290, 100, 16);
 
         lblRole.setText("Role");
         add(lblRole);
-        lblRole.setBounds(150, 330, 100, 16);
-        lblRoleValue.setText("System Administrator");
-        add(lblRoleValue);
-        lblRoleValue.setBounds(260, 330, 170, 16);
+        lblRole.setBounds(460, 90, 100, 16);
+
+        cmbRole.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "System Administrator", "Enterprise" }));
+        add(cmbRole);
+        cmbRole.setBounds(570, 82, 170, 30);
+
+        lblEnterprise.setText("Enterprise");
+        add(lblEnterprise);
+        lblEnterprise.setBounds(460, 120, 100, 16);
+
+        cmbEnterprise.setEnabled(false);
+        add(cmbEnterprise);
+        cmbEnterprise.setBounds(570, 120, 170, 30);
     }// </editor-fold>//GEN-END:initComponents
 
     private void BackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackActionPerformed
         ((CardLayout) CardSequencePanel.getLayout())
-                .show(CardSequencePanel, "SystemAdminAccounts");
+                .show(CardSequencePanel, previousCardName);
     }//GEN-LAST:event_BackActionPerformed
 
     private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
@@ -152,14 +184,11 @@ public class sysAdminCreateAccountJPanel extends javax.swing.JPanel {
             return;
         }
         if (!Validator.isValidEmployeeAge(age)) {
-            showValidationError("Enter an age between "
-                    + Validator.MIN_EMPLOYEE_AGE + " and "
-                    + Validator.MAX_EMPLOYEE_AGE + ".");
+            showValidationError("Enter an age between " + Validator.MIN_EMPLOYEE_AGE + " and " + Validator.MAX_EMPLOYEE_AGE + ".");
             return;
         }
         if (!Validator.isValidUsername(username)) {
-            showValidationError("Username must be 4-20 characters, start with a letter, "
-                    + "and contain only letters, numbers, dots, or underscores.");
+            showValidationError("Username must be 4-20 characters, start with a letter, " + "and contain only letters, numbers, dots, or underscores.");
             return;
         }
         if (!Validator.isStrongPassword(password)) {
@@ -170,25 +199,91 @@ public class sysAdminCreateAccountJPanel extends javax.swing.JPanel {
             showValidationError("The password and confirmation do not match.");
             return;
         }
-        if (!business.getUserAccountDirectory().checkIfUsernameIsUnique(username)) {
+        String selectedRole = (String) cmbRole.getSelectedItem();
+        if (!"System Administrator".equals(selectedRole) && !"Enterprise".equals(selectedRole)) {
+            showValidationError("Select an account role.");
+            return;
+        }
+        boolean isEnterpriseAdmin = "Enterprise".equals(selectedRole);
+        Enterprise enterprise = isEnterpriseAdmin ? (Enterprise) cmbEnterprise.getSelectedItem() : null;
+        if (isEnterpriseAdmin && enterprise == null) {
+            showValidationError("Select an enterprise for the enterprise administrator account.");
+            return;
+        }
+        if (!isUsernameAvailable(username)) {
             showValidationError("That username is already in use.");
             return;
         }
 
-        Employee employee = business.getEmployeeDirectory()
-                .createEmployee(employeeName, email, age);
-        UserAccount account = business.getUserAccountDirectory().createUserAccount(username, password, employee, new SystemAdmin());
+        Employee employee;
+        UserAccount account;
+        if (isEnterpriseAdmin) {
+            employee = enterprise.getEmployeeDirectory().createEmployee(employeeName, email, age);
+            account = enterprise.getUserAccountDirectory().createUserAccount(username, password, employee, new EnterpriseAdmin());
+            if (account != null) {
+                account.setEnterpriseID(enterprise.getEnterpriseID());
+            }
+        } else {
+            employee = business.getEmployeeDirectory().createEmployee(employeeName, email, age);
+            account = business.getUserAccountDirectory().createUserAccount(username, password, employee, new SystemAdmin());
+        }
         if (account == null) {
-            business.getEmployeeDirectory().deleteEmployee(employee.getId());
-            JOptionPane.showMessageDialog(this,"The account could not be created.","Create Failed", JOptionPane.ERROR_MESSAGE);
+            if (isEnterpriseAdmin) {
+                enterprise.getEmployeeDirectory().deleteEmployee(employee.getId());
+            } else {
+                business.getEmployeeDirectory().deleteEmployee(employee.getId());
+            }
+            JOptionPane.showMessageDialog(this, "The account was not be Created.",
+                    "Create Failed", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        JOptionPane.showMessageDialog(this,"System administrator account created successfully.","Account Created", JOptionPane.INFORMATION_MESSAGE);
-        accountsPanel.refreshTable();
-        ((CardLayout) CardSequencePanel.getLayout())
-                .show(CardSequencePanel, "SystemAdminAccounts");
+        String roleName = isEnterpriseAdmin ? "Enterprise administrator for " + enterprise.getName() : "System administrator";
+        JOptionPane.showMessageDialog(this, roleName + " Account created successfully.", "Account Created", JOptionPane.INFORMATION_MESSAGE);
+        refreshAccountsPanel.run();
+        ((CardLayout) CardSequencePanel.getLayout()) .show(CardSequencePanel, previousCardName);
     }//GEN-LAST:event_btnUpdateActionPerformed
+
+    private void populateEnterpriseChoices() {
+        cmbEnterprise.removeAllItems();
+        for (Network network : business.getNetworkDirectory().getNetworkList()) {
+            for (Enterprise enterprise : network.getEnterpriseDirectory().getEnterpriseList()) {
+                cmbEnterprise.addItem(enterprise);
+            }
+        }
+        cmbEnterprise.setSelectedItem(null);
+    }
+
+    private void updateEnterpriseSelection() {
+        boolean enterpriseRole = "Enterprise".equals(cmbRole.getSelectedItem());
+        cmbEnterprise.setEnabled(enterpriseRole);
+        if (enterpriseRole) {
+            populateEnterpriseChoices();
+        } else {
+            cmbEnterprise.setSelectedItem(null);
+        }
+    }
+
+
+    private boolean isUsernameAvailable(String username) {
+        if (business.getUserAccountDirectory().findUserAccount(username) != null) {
+            return false;
+        }
+        for (Network network : business.getNetworkDirectory().getNetworkList()) {
+            for (Enterprise enterprise : network.getEnterpriseDirectory().getEnterpriseList()) {
+                if (enterprise.getUserAccountDirectory().findUserAccount(username) != null) {
+                    return false;
+                }
+                for (Organization organization
+                        : enterprise.getOrganizationDirectory().getOrganizationList()) {
+                    if (organization.getUserAccountDirectory().findUserAccount(username) != null) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
 
     private void showValidationError(String message) {
         JOptionPane.showMessageDialog(this, message, "Invalid Account Information", JOptionPane.WARNING_MESSAGE);
@@ -198,17 +293,19 @@ public class sysAdminCreateAccountJPanel extends javax.swing.JPanel {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Back;
     private javax.swing.JButton btnUpdate;
+    private javax.swing.JComboBox<business.enterprise.Enterprise> cmbEnterprise;
+    private javax.swing.JComboBox<String> cmbRole;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel lblAge;
     private javax.swing.JLabel lblConfirmPassword;
     private javax.swing.JLabel lblEmail;
     private javax.swing.JLabel lblEmployeeName;
+    private javax.swing.JLabel lblEnterprise;
     private javax.swing.JLabel lblPassword;
     private javax.swing.JLabel lblRole;
-    private javax.swing.JLabel lblRoleValue;
     private javax.swing.JLabel lblUsername;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JPasswordField txtConfirmPassword;
     private javax.swing.JTextField txtAge;
+    private javax.swing.JPasswordField txtConfirmPassword;
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtEmployeeName;
     private javax.swing.JPasswordField txtPassword;

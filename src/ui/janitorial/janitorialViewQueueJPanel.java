@@ -190,6 +190,7 @@ public class janitorialViewQueueJPanel extends javax.swing.JPanel {
         btnTakeTask = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(0, 153, 153));
+        setMinimumSize(new java.awt.Dimension(800, 400));
         setLayout(null);
 
         Back.setText("<< Back");
@@ -199,7 +200,7 @@ public class janitorialViewQueueJPanel extends javax.swing.JPanel {
             }
         });
         add(Back);
-        Back.setBounds(30, 370, 130, 23);
+        Back.setBounds(30, 360, 130, 23);
 
         jLabel2.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         jLabel2.setText("Janitorial Organization Queue");
@@ -215,8 +216,7 @@ public class janitorialViewQueueJPanel extends javax.swing.JPanel {
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class,
-                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
             };
             boolean[] canEdit = new boolean [] {
                 false, false, false, false, false, false, false, false
@@ -234,7 +234,7 @@ public class janitorialViewQueueJPanel extends javax.swing.JPanel {
         jScrollPane1.setViewportView(UserAccountTable);
 
         add(jScrollPane1);
-        jScrollPane1.setBounds(30, 70, 680, 280);
+        jScrollPane1.setBounds(60, 60, 680, 280);
 
         btnCompleteTask.setText("Complete Task");
         btnCompleteTask.addActionListener(new java.awt.event.ActionListener() {
@@ -243,7 +243,7 @@ public class janitorialViewQueueJPanel extends javax.swing.JPanel {
             }
         });
         add(btnCompleteTask);
-        btnCompleteTask.setBounds(460, 370, 130, 23);
+        btnCompleteTask.setBounds(570, 360, 130, 23);
 
         btnTakeTask.setText("Take Task");
         btnTakeTask.addActionListener(new java.awt.event.ActionListener() {
@@ -252,7 +252,7 @@ public class janitorialViewQueueJPanel extends javax.swing.JPanel {
             }
         });
         add(btnTakeTask);
-        btnTakeTask.setBounds(320, 370, 130, 23);
+        btnTakeTask.setBounds(430, 360, 130, 23);
     }// </editor-fold>//GEN-END:initComponents
 
     private void BackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackActionPerformed

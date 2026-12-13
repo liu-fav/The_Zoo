@@ -83,7 +83,7 @@ public void refreshTable() {
             }
         });
         add(Back);
-        Back.setBounds(30, 380, 130, 23);
+        Back.setBounds(30, 310, 130, 23);
 
         btnDiscardChanges.setText("Discard Changes");
         btnDiscardChanges.addActionListener(new java.awt.event.ActionListener() {
@@ -100,7 +100,9 @@ public void refreshTable() {
         jLabel2.setBounds(21, 20, 550, 28);
 
         UserAccountTable.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {},
+            new Object [][] {
+
+            },
             new String [] {
                 "Network ID", "Network Name", "Enterprise Count"
             }
@@ -109,9 +111,8 @@ public void refreshTable() {
                 false, true, false
             };
 
-            @Override
             public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit[columnIndex];
+                return canEdit [columnIndex];
             }
         });
         UserAccountTable.addMouseListener(new java.awt.event.MouseAdapter() {
