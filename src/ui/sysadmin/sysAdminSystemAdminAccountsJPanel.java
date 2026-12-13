@@ -99,7 +99,7 @@ public void refreshTable() {
             }
         });
         add(Back);
-        Back.setBounds(30, 380, 130, 23);
+        Back.setBounds(30, 330, 130, 23);
 
         btnDelete.setText("Delete");
         btnDelete.addActionListener(new java.awt.event.ActionListener() {
@@ -116,7 +116,9 @@ public void refreshTable() {
         jLabel2.setBounds(21, 20, 550, 28);
 
         UserAccountTable.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {},
+            new Object [][] {
+
+            },
             new String [] {
                 "User Name", "Employee Name", "Email", "Role"
             }
@@ -126,7 +128,7 @@ public void refreshTable() {
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit[columnIndex];
+                return canEdit [columnIndex];
             }
         });
         UserAccountTable.addMouseListener(new java.awt.event.MouseAdapter() {

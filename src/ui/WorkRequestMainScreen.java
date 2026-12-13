@@ -57,6 +57,7 @@ public class WorkRequestMainScreen extends javax.swing.JPanel {
         btnBack = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(0, 153, 153));
+        setMinimumSize(new java.awt.Dimension(800, 400));
         setLayout(null);
 
         lblTitle.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
@@ -77,7 +78,7 @@ public class WorkRequestMainScreen extends javax.swing.JPanel {
             }
         });
         add(btnContinue);
-        btnContinue.setBounds(390, 200, 110, 25);
+        btnContinue.setBounds(430, 170, 110, 25);
 
         btnBack.setText("<< Back");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -86,7 +87,7 @@ public class WorkRequestMainScreen extends javax.swing.JPanel {
             }
         });
         add(btnBack);
-        btnBack.setBounds(130, 210, 110, 25);
+        btnBack.setBounds(200, 180, 110, 25);
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnContinueActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnContinueActionPerformed

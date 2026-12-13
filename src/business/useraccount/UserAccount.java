@@ -19,6 +19,7 @@ public class UserAccount {
     private Employee employee;
     private Role role;
     private WorkQueue workQueue;
+    private int enterpriseID;
     
     public UserAccount() { 
         workQueue = new WorkQueue();        
@@ -54,6 +55,14 @@ public class UserAccount {
 
     public void setRole(Role role) {
         this.role = role;
+    }
+
+    public int getEnterpriseID() {
+        return enterpriseID;
+    }
+
+    public void setEnterpriseID(int enterpriseID) {
+        this.enterpriseID = enterpriseID;
     }
     
     public WorkQueue getWorkQueue() {

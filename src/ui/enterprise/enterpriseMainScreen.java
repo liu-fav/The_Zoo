@@ -7,8 +7,11 @@ package ui.enterprise;
 import ui.sysadmin.*;
 import ui.*;
 import business.Business;
+import business.enterprise.Enterprise;
+import business.enterprise.Enterprise.EnterpriseType;
 import business.useraccount.UserAccount;
 import java.awt.CardLayout;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 /**
@@ -40,6 +43,37 @@ public class enterpriseMainScreen extends javax.swing.JPanel {
                 lblRole.setText("Role: " + account.getRole().toString());
             }            
         }
+        initializeEnterpriseWorkArea();
+    }
+
+    private void initializeEnterpriseWorkArea() {
+        Enterprise enterprise = enterpriseAdminAccountsJPanel.findAssignedEnterprise(business, account);
+        if (enterprise == null) {
+            JOptionPane.showMessageDialog(this,"Enterprise not available", "Enterprise Not Found", JOptionPane.ERROR_MESSAGE);
+                      return;
+        }
+
+        JPanel workArea;
+        String cardName;
+        if (enterprise.getEnterpriseType() == EnterpriseType.AnimalCare) {
+            workArea = new enterpriseAnimalWorkAreaJPanel(workAreaContainer, business, account);
+            cardName = "EnterpriseAnimalWorkArea";
+        } else if (enterprise.getEnterpriseType() == EnterpriseType.VeterinaryServices) {
+            workArea = new enterpriseMedicalWorkAreaJPanel(workAreaContainer, business, account);
+            cardName = "EnterpriseMedicalWorkArea";
+        } else if (enterprise.getEnterpriseType() == EnterpriseType.FacilitiesOperations) {
+            workArea = new enterpriseFacilitiesWorkAreaJPanel(workAreaContainer, business, account);
+            cardName = "EnterpriseFacilitiesWorkArea";
+        } else {
+            JOptionPane.showMessageDialog(this,"This enterprise type does not have a work area.", "Enterprise Work Area Unavailable", JOptionPane.ERROR_MESSAGE);
+                return;
+        }
+
+
+        workArea.setName(cardName);
+        workAreaContainer.add(workArea, cardName);
+
+        ((CardLayout) workAreaContainer.getLayout()).show(workAreaContainer, cardName);
     }
 
     /**
@@ -78,6 +112,7 @@ public class enterpriseMainScreen extends javax.swing.JPanel {
 
         btnLogout.setText("Logout");
 
+        workAreaContainer.setPreferredSize(new java.awt.Dimension(800, 400));
         workAreaContainer.setLayout(new java.awt.CardLayout());
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Enterprise_Icon.png"))); // NOI18N
@@ -90,28 +125,24 @@ public class enterpriseMainScreen extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblRole)
-                    .addComponent(lblZooName))
+                    .addComponent(lblZooName)
+                    .addComponent(lblWelcome))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel1)
-                .addGap(79, 79, 79)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnLogout)
                 .addGap(22, 22, 22))
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(38, 38, 38)
-                        .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 374, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(lblWelcome)))
-                .addGap(0, 39, Short.MAX_VALUE))
+                .addGap(56, 56, 56)
+                .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 861, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(83, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(19, 19, 19)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
+                        .addGap(19, 19, 19)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblZooName)
                             .addComponent(btnLogout))
@@ -120,9 +151,9 @@ public class enterpriseMainScreen extends javax.swing.JPanel {
                         .addGap(18, 18, 18)
                         .addComponent(lblRole))
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
-                .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(33, 33, 33))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(workAreaContainer, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(135, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
