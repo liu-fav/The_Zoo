@@ -217,6 +217,7 @@ public class CreateWorkRequest extends javax.swing.JPanel {
             }
             SpecialistAssignmentRequest request = new SpecialistAssignmentRequest();
             request.setAnimal(animal);
+            request.setTaskDescription(message);
             request.setPriority(priority);
             request.setDueDate(dueDate);
             return request;
@@ -533,13 +534,21 @@ public class CreateWorkRequest extends javax.swing.JPanel {
         if (request == null) {
             return;
         }
-        request.setMessage(message);
+        
+        if (request instanceof SpecialistAssignmentRequest) {
+            SpecialistAssignmentRequest assignment = (SpecialistAssignmentRequest) request;
+            
+            request.setMessage("SpecialistAssignment - " + assignment.getAnimal().getName());
+        }else{
+            request.setMessage(message);
+            
+        }        
         request.setSender(useraccount);
         request.setStatus(RequestStatus.PENDING);
         request.setRequestDate(new Date());
 
-        Organization destinationOrganization = getDestinationOrganization(request);
-
+        Organization destinationOrganization = getDestinationOrganization(request);       
+                
         if (!useraccount.getWorkQueue().addWorkRequest(request)) {
             showValidationError("The request could not be added.");
             return;

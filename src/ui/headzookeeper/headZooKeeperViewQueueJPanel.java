@@ -1,12 +1,9 @@
 package ui.headzookeeper;
 
-import ui.keeper.*;
-import ui.maintenance.*;
 import business.Business;
 import business.network.Network;
 import business.enterprise.Enterprise;
 import business.organization.BirdOrganization;
-import business.organization.MaintenanceOrganization;
 import business.organization.MammalOrganization;
 import business.organization.Organization;
 import business.organization.ReptileOrganization;
@@ -15,7 +12,6 @@ import business.workqueue.RequestStatus;
 import business.workqueue.WorkRequest;
 import business.workqueue.SpecialistAssignmentRequest;
 import java.awt.CardLayout;
-import java.util.Date;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -46,13 +42,9 @@ public class headZooKeeperViewQueueJPanel extends javax.swing.JPanel {
         CardSequencePanel = cardSequencePanel;
         this.business = business;
         this.useraccount = useraccount;
-        this.queueView = queueView;
-        keeperOrganization = findKeeperOrganization();
+        this.queueView = queueView;        
         headKeeperEnterprise = findHeadKeeperEnterprise();
-        keeperOrganizations = findKeeperOrganizations();
-        System.out.print("Head Keeper Enterprise: " + headKeeperEnterprise);
-        System.out.println("Keeper Organizations Found: " + keeperOrganizations.size());
-        System.out.println("Combined Work Requests: " + getOrganizationRequests().size());
+        keeperOrganizations = findKeeperOrganizations();        
         initComponents();
         //listener for clicking around a table.
         UserAccountTable.getSelectionModel().addListSelectionListener(event -> updateActionButtons());
@@ -79,7 +71,8 @@ public class headZooKeeperViewQueueJPanel extends javax.swing.JPanel {
         List<WorkRequest> requests;
         if ("ORGANIZATION".equals(queueView)) {
             jLabel2.setText("Animal Management Queues");
-            requests = getOrganizationRequests();
+            requests = getOrganizationRequests();     
+                       
         } else if ("ASSIGNED".equals(queueView)) {
             jLabel2.setText("Assigned Specialist Tasks");
             if (useraccount == null) {
@@ -191,33 +184,7 @@ public class headZooKeeperViewQueueJPanel extends javax.swing.JPanel {
     private boolean isKeeperRequest(WorkRequest request)  {
         return request instanceof AnimalCareTaskRequest || request instanceof DietAssignmentRequest
                 || request instanceof SpecialistAssignmentRequest;
-    }
-
-    private boolean isTakeable(WorkRequest request) {
-        return request != null&& isKeeperRequest(request) && request.getStatus() == RequestStatus.PENDING && request.getReciever() == null;
-    }
-
-    private boolean isTaken(WorkRequest request) {
-        return request != null && isKeeperRequest(request) && request.getReciever() == useraccount && (request.getStatus() == RequestStatus.ASSIGNED || request.getStatus() == RequestStatus.IN_PROGRESS);
-    }
-
-    private Organization findKeeperOrganization() {
-        if (useraccount == null) {
-            return null;
-        }
-        for (Network network : business.getNetworkDirectory().getNetworkList()) {
-            for (Enterprise enterprise : network.getEnterpriseDirectory().getEnterpriseList()) {
-                for (Organization organization : enterprise.getOrganizationDirectory().getOrganizationList()) {
-                    if ((organization instanceof MammalOrganization || organization instanceof ReptileOrganization 
-                            || organization instanceof BirdOrganization) && organization.getUserAccountDirectory()
-                                    .getUserAccountList().contains(useraccount)) {                            
-                        return organization;
-                    }
-                }
-            }
-        }
-        return null;
-    }
+    } 
     
     private List<WorkRequest> getOrganizationRequests() {
         List<WorkRequest> requests = new ArrayList<>();
@@ -358,7 +325,7 @@ public class headZooKeeperViewQueueJPanel extends javax.swing.JPanel {
         
         int requestId = request.getRequestId();
         
-        //Remove from Head zoo keepers's personal squeue
+        //Remove from Head zoo keeper's personal squeue
         useraccount.getWorkQueue().removeWorkRequest(requestId);
         
         //Remove from animal organization queues
