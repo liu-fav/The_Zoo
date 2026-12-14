@@ -250,7 +250,12 @@ public class ConfigureABusiness {
 
     private static UserAccount enterpriseUser(Enterprise e, String username, Role role) {
         Employee emp = newEmployee(e.getEmployeeDirectory().getEmployeeList(), username + "@hedgehogzoo.org");
-        return e.getUserAccountDirectory().createUserAccount(username, DEMO_PASSWORD, emp, role);
+        UserAccount account = e.getUserAccountDirectory()
+                .createUserAccount(username, DEMO_PASSWORD, emp, role);
+        if (account != null) {
+            account.setEnterpriseID(e.getEnterpriseID());
+        }
+        return account;
     }
 
     private static SpeciesTeam team(Enterprise e, Organization org, String prefix, Role specialist, Role keeper) {

@@ -63,6 +63,7 @@ public class sysAdminWorkAreaJPanel extends javax.swing.JPanel {
         btnSystemReports = new javax.swing.JButton();
         btnSystemAdminAccounts = new javax.swing.JButton();
         btnEnterpriseAdministration = new javax.swing.JButton();
+        btnEnterpriseAdminAccounts = new javax.swing.JButton();
 
         setForeground(new java.awt.Color(51, 51, 51));
 
@@ -122,20 +123,39 @@ public class sysAdminWorkAreaJPanel extends javax.swing.JPanel {
             }
         });
 
+        btnEnterpriseAdminAccounts.setBackground(new java.awt.Color(102, 153, 255));
+        btnEnterpriseAdminAccounts.setFont(getFont());
+        btnEnterpriseAdminAccounts.setForeground(new java.awt.Color(255, 255, 255));
+        btnEnterpriseAdminAccounts.setText("Enterprise Admin Accounts");
+        btnEnterpriseAdminAccounts.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnEnterpriseAdminAccounts.setMaximumSize(new java.awt.Dimension(200, 40));
+        btnEnterpriseAdminAccounts.setMinimumSize(new java.awt.Dimension(20, 20));
+        btnEnterpriseAdminAccounts.setPreferredSize(new java.awt.Dimension(240, 25));
+        btnEnterpriseAdminAccounts.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEnterpriseAdminAccountsActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(101, 101, 101)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnSystemReports, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnNetworkAdministration, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(75, 75, 75)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnSystemAdminAccounts, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnEnterpriseAdministration, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(75, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(189, 189, 189)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnNetworkAdministration, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnEnterpriseAdministration, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(75, 75, 75)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnEnterpriseAdminAccounts, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnSystemAdminAccounts, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(315, 315, 315)
+                        .addComponent(btnSystemReports, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(208, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -144,11 +164,13 @@ public class sysAdminWorkAreaJPanel extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnSystemAdminAccounts, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnNetworkAdministration, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(54, 54, 54)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnSystemReports, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnEnterpriseAdminAccounts, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnEnterpriseAdministration, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(221, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(btnSystemReports, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(133, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -175,19 +197,31 @@ public class sysAdminWorkAreaJPanel extends javax.swing.JPanel {
 
     private void btnSystemReportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSystemReportsActionPerformed
         for (java.awt.Component card : CardSequencePanel.getComponents()) {
-            if ("SystemReports".equals(card.getName())
-                    && card instanceof sysAdminViewReportsJPanel) {
+            if ("SystemReports".equals(card.getName()) && card instanceof sysAdminViewReportsJPanel) {
                 ((sysAdminViewReportsJPanel) card).refreshTable();
                 ((CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, "SystemReports");
-                return;
+                 return;
             }
         }
         openCard("SystemReports",
                 new sysAdminViewReportsJPanel(CardSequencePanel, business));
     }//GEN-LAST:event_btnSystemReportsActionPerformed
 
+    private void btnEnterpriseAdminAccountsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnterpriseAdminAccountsActionPerformed
+        for (java.awt.Component card : CardSequencePanel.getComponents()) {
+            if ("EnterpriseAccountsAdministration".equals(card.getName()) && card instanceof sysAdminEnterpriseAdminAccountsJPanel) {
+                ((sysAdminEnterpriseAdminAccountsJPanel) card).refreshTable();
+                ((CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, "EnterpriseAccountsAdministration");
+                    return;
+            }
+        }
+        openCard("EnterpriseAccountsAdministration",
+                new sysAdminEnterpriseAdminAccountsJPanel(CardSequencePanel, business, useraccount));
+    }//GEN-LAST:event_btnEnterpriseAdminAccountsActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnEnterpriseAdminAccounts;
     private javax.swing.JButton btnEnterpriseAdministration;
     private javax.swing.JButton btnNetworkAdministration;
     private javax.swing.JButton btnSystemAdminAccounts;

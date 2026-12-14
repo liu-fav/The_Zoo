@@ -185,6 +185,7 @@ public class veternarianViewQueueJPanel extends javax.swing.JPanel {
         btnTakeTask = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(0, 153, 153));
+        setPreferredSize(new java.awt.Dimension(800, 400));
         setLayout(null);
 
         Back.setText("<< Back");
@@ -228,7 +229,7 @@ public class veternarianViewQueueJPanel extends javax.swing.JPanel {
         jScrollPane1.setViewportView(UserAccountTable);
 
         add(jScrollPane1);
-        jScrollPane1.setBounds(30, 70, 950, 280);
+        jScrollPane1.setBounds(30, 70, 720, 280);
 
         btnCompleteTask.setText("Complete Task");
         btnCompleteTask.addActionListener(new java.awt.event.ActionListener() {

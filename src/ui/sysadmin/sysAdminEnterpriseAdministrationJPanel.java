@@ -111,7 +111,7 @@ public void addEnterpriseToTable(Enterprise enterprise, Network network) {
             }
         });
         add(Back);
-        Back.setBounds(30, 380, 130, 23);
+        Back.setBounds(20, 300, 130, 23);
 
         btnSaveChanges.setText("Save Changes");
         btnSaveChanges.addActionListener(new java.awt.event.ActionListener() {

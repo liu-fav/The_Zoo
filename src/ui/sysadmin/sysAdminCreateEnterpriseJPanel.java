@@ -66,6 +66,7 @@ public class sysAdminCreateEnterpriseJPanel extends javax.swing.JPanel {
         cmbEnterpriseType = new javax.swing.JComboBox<>();
 
         setBackground(new java.awt.Color(0, 153, 153));
+        setPreferredSize(new java.awt.Dimension(800, 400));
         setLayout(null);
 
         Back.setText("<< Back");
@@ -75,7 +76,7 @@ public class sysAdminCreateEnterpriseJPanel extends javax.swing.JPanel {
             }
         });
         add(Back);
-        Back.setBounds(30, 290, 150, 23);
+        Back.setBounds(80, 270, 150, 23);
 
         jLabel2.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         jLabel2.setText("Create Enterprise");
@@ -89,38 +90,37 @@ public class sysAdminCreateEnterpriseJPanel extends javax.swing.JPanel {
             }
         });
         add(btnUpdate);
-        btnUpdate.setBounds(250, 290, 130, 23);
+        btnUpdate.setBounds(290, 270, 130, 23);
 
         lblEnterpriseType.setText("Enterprise Type");
         add(lblEnterpriseType);
-        lblEnterpriseType.setBounds(150, 220, 100, 16);
+        lblEnterpriseType.setBounds(80, 220, 100, 16);
 
         add(cmbNetwork);
-        cmbNetwork.setBounds(260, 90, 150, 22);
+        cmbNetwork.setBounds(190, 90, 150, 22);
 
         lblNetwork.setText("Network");
         add(lblNetwork);
-        lblNetwork.setBounds(180, 90, 70, 16);
+        lblNetwork.setBounds(110, 90, 70, 16);
         add(txtCountry);
-        txtCountry.setBounds(260, 170, 170, 22);
+        txtCountry.setBounds(190, 170, 170, 22);
 
         lblCountry.setText("Country");
         add(lblCountry);
-        lblCountry.setBounds(180, 170, 70, 16);
+        lblCountry.setBounds(110, 170, 70, 16);
 
         lblEnterpriseName.setText("Enterprise Name");
         add(lblEnterpriseName);
-        lblEnterpriseName.setBounds(150, 130, 100, 16);
+        lblEnterpriseName.setBounds(80, 130, 100, 16);
         add(txtEnterpriseName);
-        txtEnterpriseName.setBounds(260, 130, 170, 22);
+        txtEnterpriseName.setBounds(190, 130, 170, 22);
 
         add(cmbEnterpriseType);
-        cmbEnterpriseType.setBounds(260, 220, 150, 22);
+        cmbEnterpriseType.setBounds(190, 220, 150, 22);
     }// </editor-fold>//GEN-END:initComponents
 
     private void BackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackActionPerformed
-        ((CardLayout) CardSequencePanel.getLayout())
-                .show(CardSequencePanel, "EnterpriseAdministration");
+        ((CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, "EnterpriseAdministration");
     }//GEN-LAST:event_BackActionPerformed
 
     private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
@@ -166,13 +166,13 @@ public class sysAdminCreateEnterpriseJPanel extends javax.swing.JPanel {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Back;
     private javax.swing.JButton btnUpdate;
-    private javax.swing.JComboBox<Network> cmbNetwork;
-    private javax.swing.JComboBox<EnterpriseType> cmbEnterpriseType;
+    private javax.swing.JComboBox<business.enterprise.Enterprise.EnterpriseType> cmbEnterpriseType;
+    private javax.swing.JComboBox<business.network.Network> cmbNetwork;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel lblNetwork;
     private javax.swing.JLabel lblCountry;
     private javax.swing.JLabel lblEnterpriseName;
     private javax.swing.JLabel lblEnterpriseType;
+    private javax.swing.JLabel lblNetwork;
     private javax.swing.JTextField txtCountry;
     private javax.swing.JTextField txtEnterpriseName;
     // End of variables declaration//GEN-END:variables

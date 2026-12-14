@@ -469,6 +469,7 @@ public class CreateWorkRequest extends javax.swing.JPanel {
         btnCreate = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(0, 153, 153));
+        setPreferredSize(new java.awt.Dimension(800, 400));
         setLayout(null);
 
         lblTitle.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
@@ -484,20 +485,20 @@ public class CreateWorkRequest extends javax.swing.JPanel {
 
         lblMessage.setText("Message:");
         add(lblMessage);
-        lblMessage.setBounds(30, 132, 100, 20);
+        lblMessage.setBounds(30, 110, 100, 20);
 
         txtMessage.setLineWrap(true);
         txtMessage.setWrapStyleWord(true);
         scrollMessage.setViewportView(txtMessage);
 
         add(scrollMessage);
-        scrollMessage.setBounds(135, 129, 450, 45);
+        scrollMessage.setBounds(120, 100, 450, 45);
 
         typeFieldsPanel.setLayout(new java.awt.GridBagLayout());
         scrollTypeFields.setViewportView(typeFieldsPanel);
 
         add(scrollTypeFields);
-        scrollTypeFields.setBounds(25, 184, 570, 180);
+        scrollTypeFields.setBounds(70, 160, 680, 180);
 
         btnBack.setText("<< Back");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -506,7 +507,7 @@ public class CreateWorkRequest extends javax.swing.JPanel {
             }
         });
         add(btnBack);
-        btnBack.setBounds(30, 372, 110, 25);
+        btnBack.setBounds(240, 360, 110, 25);
 
         btnCreate.setText("Create Request");
         btnCreate.addActionListener(new java.awt.event.ActionListener() {
@@ -515,7 +516,7 @@ public class CreateWorkRequest extends javax.swing.JPanel {
             }
         });
         add(btnCreate);
-        btnCreate.setBounds(450, 372, 135, 25);
+        btnCreate.setBounds(410, 360, 135, 25);
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed

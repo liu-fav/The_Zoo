@@ -80,6 +80,7 @@ public class sysAdminViewReportsJPanel extends javax.swing.JPanel {
         btnBack = new javax.swing.JButton();
         lblTableName = new javax.swing.JLabel();
 
+        setPreferredSize(new java.awt.Dimension(800, 400));
         setLayout(null);
 
         directoryTotalsTable.setModel(new javax.swing.table.DefaultTableModel(
@@ -109,7 +110,7 @@ public class sysAdminViewReportsJPanel extends javax.swing.JPanel {
         jScrollPane1.setViewportView(directoryTotalsTable);
 
         add(jScrollPane1);
-        jScrollPane1.setBounds(30, 70, 550, 270);
+        jScrollPane1.setBounds(110, 70, 550, 270);
 
         btnBack.setText("<< Back");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -118,7 +119,7 @@ public class sysAdminViewReportsJPanel extends javax.swing.JPanel {
             }
         });
         add(btnBack);
-        btnBack.setBounds(30, 380, 130, 23);
+        btnBack.setBounds(50, 350, 130, 23);
 
         lblTableName.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         lblTableName.setText("Directory Totals");
