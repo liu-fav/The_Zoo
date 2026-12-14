@@ -143,7 +143,7 @@ public class ConfigureABusiness {
             for (int i = 0; i < ANIMALS_PER_CATEGORY; i++) {
                 LocalDate dob = LocalDate.now().minusDays(faker.number().numberBetween(200, 365 * 25));
                 t.animals.add(animalMgmt.getAnimalDirectory().createAnimal(
-                        faker.name().firstName(), faker.animal().name(), c, dob,
+                        faker.name().firstName(), randomSpecies(c), c, dob,
                         faker.number().numberBetween(1, 4000) / 10.0,
                         t.exhibits.get(random.nextInt(t.exhibits.size())),
                         faker.country().name()));
@@ -311,4 +311,59 @@ public class ConfigureABusiness {
             r.setResolveDate(new Date(r.getRequestDate().getTime() + hours * 3_600_000));
         }
     }
+    // Generate an animal species matching its assigned category
+    private static String randomSpecies(AnimalCategory category) {
+        
+        String[] species = switch (category) {
+            case MAMMAL -> new String[] {
+                "Lion", "Tiger", "Elephant", "Giraffe",
+                "Zebra", "Bear", "Gorilla", "Hedgehog",
+                "Raccoon", "Beaver"
+            };
+                
+            case REPTILE -> new String[] {
+                 "Crocodile", "Alligator", "Iguana", "Python",
+                "Tortoise", "Gecko", "Chameleon", "Cobra",
+                "Komodo Dragon", "Monitor Lizard"
+            };
+                
+            case BIRD -> new String[] {
+                 "Eagle", "Owl", "Flamingo", "Penguin",
+                "Parrot", "Peacock", "Goose", "Ostrich",
+                "Toucan", "Falcon"
+            };
+        };
+        
+        return species[random.nextInt(species.length)];
+    }
 }
+                
+            
+                            
+            
+                
+                
+                
+            
+                
+            
+                
+                
+                
+               
+    
+            
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+        
+    
+
+
