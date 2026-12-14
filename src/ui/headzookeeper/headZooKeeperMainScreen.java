@@ -13,7 +13,7 @@ import javax.swing.JPanel;
 
 /**
  *
- * @author ladyd
+ 
  */
 public class headZooKeeperMainScreen extends javax.swing.JPanel {
     private JPanel userProcessContainer;

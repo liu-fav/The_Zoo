@@ -14,11 +14,14 @@ import business.Business;
 import business.useraccount.UserAccount;
 import java.awt.CardLayout;
 import javax.swing.JPanel;
-
+import business.enterprise.AnimalManagement;
+import business.enterprise.Enterprise;
+import business.network.Network;
+import javax.swing.JOptionPane;
 
 /**
  *
- * @author kal
+ *
  */
 public class headZooKeeperWorkAreaJPanel extends javax.swing.JPanel {
 
@@ -38,14 +41,25 @@ public class headZooKeeperWorkAreaJPanel extends javax.swing.JPanel {
     private void openCard(String cardName, JPanel panel) {
         for (java.awt.Component card : CardSequencePanel.getComponents()) {
             if (cardName.equals(card.getName())) {
-                ((CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, cardName);
-                return;
+                
+            if (card instanceof headZooKeeperManageAnimalsJPanel) {
+                ((headZooKeeperManageAnimalsJPanel) card).refreshTable();                
+            }
+            
+            if (card instanceof headZooKeeperManageExhibitsJPanel) {
+                ((headZooKeeperManageExhibitsJPanel) card).refreshTable();
+            }
+            ((CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, cardName);
+            return;
             }
         }
 
         panel.setName(cardName);
         CardSequencePanel.add(panel, cardName);
         ((CardLayout) CardSequencePanel.getLayout()).show(CardSequencePanel, cardName);
+        CardSequencePanel.revalidate();
+        CardSequencePanel.repaint();
+        
         CardSequencePanel.revalidate();
         CardSequencePanel.repaint();
     }
@@ -63,6 +77,18 @@ public class headZooKeeperWorkAreaJPanel extends javax.swing.JPanel {
         openCard(cardName,
                 new headZooKeeperViewQueueJPanel(CardSequencePanel, business, useraccount, queueView));
     }
+    
+    private AnimalManagement findAnimalManagement() {
+        for (Network network : business.getNetworkDirectory().getNetworkList()) {
+            for (Enterprise enterprise : network.getEnterpriseDirectory().getEnterpriseList()) {
+                if (enterprise instanceof AnimalManagement 
+                        && enterprise.getUserAccountDirectory().getUserAccountList().contains(useraccount)){
+                    return (AnimalManagement) enterprise;                
+                }
+            }
+        }
+        return null;
+    }
 
 
     /**
@@ -78,6 +104,8 @@ public class headZooKeeperWorkAreaJPanel extends javax.swing.JPanel {
         btnViewAssignedTasks = new javax.swing.JButton();
         btnKeeperQueue = new javax.swing.JButton();
         btnCreateWorkRequest = new javax.swing.JButton();
+        btnManageAnimals = new javax.swing.JButton();
+        btnManageExhibits = new javax.swing.JButton();
 
         setForeground(new java.awt.Color(51, 51, 51));
 
@@ -137,6 +165,28 @@ public class headZooKeeperWorkAreaJPanel extends javax.swing.JPanel {
             }
         });
 
+        btnManageAnimals.setBackground(new java.awt.Color(102, 153, 255));
+        btnManageAnimals.setForeground(new java.awt.Color(255, 255, 255));
+        btnManageAnimals.setText("Manage Animals");
+        btnManageAnimals.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnManageAnimals.setMaximumSize(new java.awt.Dimension(200, 40));
+        btnManageAnimals.setMinimumSize(new java.awt.Dimension(200, 23));
+        btnManageAnimals.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnManageAnimalsActionPerformed(evt);
+            }
+        });
+
+        btnManageExhibits.setBackground(new java.awt.Color(102, 153, 255));
+        btnManageExhibits.setForeground(new java.awt.Color(255, 255, 255));
+        btnManageExhibits.setText("Manage Exhibits");
+        btnManageExhibits.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnManageExhibits.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnManageExhibitsActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -144,13 +194,15 @@ public class headZooKeeperWorkAreaJPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGap(138, 138, 138)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(btnViewCompletedTasks, javax.swing.GroupLayout.DEFAULT_SIZE, 183, Short.MAX_VALUE)
+                    .addComponent(btnManageAnimals, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnViewCompletedTasks, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)
                     .addComponent(btnKeeperQueue, javax.swing.GroupLayout.PREFERRED_SIZE, 1, Short.MAX_VALUE))
                 .addGap(35, 35, 35)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(btnCreateWorkRequest, javax.swing.GroupLayout.DEFAULT_SIZE, 180, Short.MAX_VALUE)
-                    .addComponent(btnViewAssignedTasks, javax.swing.GroupLayout.PREFERRED_SIZE, 1, Short.MAX_VALUE))
-                .addContainerGap(211, Short.MAX_VALUE))
+                    .addComponent(btnViewAssignedTasks, javax.swing.GroupLayout.PREFERRED_SIZE, 1, Short.MAX_VALUE)
+                    .addComponent(btnManageExhibits, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(194, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -163,7 +215,11 @@ public class headZooKeeperWorkAreaJPanel extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnViewCompletedTasks, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnCreateWorkRequest, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(274, Short.MAX_VALUE))
+                .addGap(31, 31, 31)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnManageAnimals, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnManageExhibits, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(203, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -189,10 +245,33 @@ public class headZooKeeperWorkAreaJPanel extends javax.swing.JPanel {
                         "HeadZooKeeperWorkArea"));
     }//GEN-LAST:event_btnCreateWorkRequestActionPerformed
 
+    private void btnManageAnimalsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageAnimalsActionPerformed
+        AnimalManagement enterprise = findAnimalManagement();
+
+        if (enterprise == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Animal Management enterprise not found.");
+            return;
+        }        
+        openCard("HeadZooKeeperManageAnimals", new headZooKeeperManageAnimalsJPanel(
+                CardSequencePanel, enterprise));        
+    }//GEN-LAST:event_btnManageAnimalsActionPerformed
+
+    private void btnManageExhibitsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageExhibitsActionPerformed
+        AnimalManagement enterprise = findAnimalManagement();
+        if (enterprise == null) {
+            JOptionPane.showMessageDialog(this, "Animal Management enterprise not found.");
+            return;
+        }
+        openCard("HeadZooKeeperManageExhibits", new headZooKeeperManageExhibitsJPanel(CardSequencePanel, enterprise));
+    }//GEN-LAST:event_btnManageExhibitsActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCreateWorkRequest;
     private javax.swing.JButton btnKeeperQueue;
+    private javax.swing.JButton btnManageAnimals;
+    private javax.swing.JButton btnManageExhibits;
     private javax.swing.JButton btnViewAssignedTasks;
     private javax.swing.JButton btnViewCompletedTasks;
     // End of variables declaration//GEN-END:variables
