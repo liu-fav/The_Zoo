@@ -437,6 +437,15 @@ public class CreateWorkRequest extends javax.swing.JPanel {
             return null;
         }
 
+        Enterprise assignedEnterprise = findAssignedEnterprise();
+        if (assignedEnterprise != null) {
+            Organization organization = assignedEnterprise.getOrganizationDirectory()
+                    .findOrganizationByType(destinationType);
+            if (organization != null) {
+                return organization;
+            }
+        }
+
         for (Network network : business.getNetworkDirectory().getNetworkList()) {
             for (Enterprise enterprise : network.getEnterpriseDirectory().getEnterpriseList()) {
               for (Organization organization : enterprise.getOrganizationDirectory().getOrganizationList()) {
@@ -444,6 +453,20 @@ public class CreateWorkRequest extends javax.swing.JPanel {
                         return organization;
                     }
                 }
+            }
+        }
+        return null;
+    }
+
+    private Enterprise findAssignedEnterprise() {
+        if (useraccount == null || business == null) {
+            return null;
+        }
+        for (Network network : business.getNetworkDirectory().getNetworkList()) {
+            Enterprise enterprise = network.getEnterpriseDirectory()
+                    .findEnterprise(useraccount.getEnterpriseID());
+            if (enterprise != null) {
+                return enterprise;
             }
         }
         return null;
@@ -549,7 +572,11 @@ public class CreateWorkRequest extends javax.swing.JPanel {
         request.setRequestDate(new Date());
 
         Organization destinationOrganization = getDestinationOrganization(request);       
-                
+        if (destinationOrganization == null) {
+            showValidationError("No destination organization is available for this request.");
+            return;
+        }
+
         if (!useraccount.getWorkQueue().addWorkRequest(request)) {
             showValidationError("The request could not be added.");
             return;

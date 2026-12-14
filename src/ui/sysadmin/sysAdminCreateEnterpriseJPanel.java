@@ -12,6 +12,14 @@ import business.enterprise.Enterprise.EnterpriseType;
 import business.enterprise.VeterinaryCare;
 import business.enterprise.ZooMaintenance;
 import business.network.Network;
+import business.organization.BirdOrganization;
+import business.organization.EmergencyMedicalOrganization;
+import business.organization.JanitorialOrganization;
+import business.organization.MaintenanceOrganization;
+import business.organization.MammalOrganization;
+import business.organization.Organization;
+import business.organization.ReptileOrganization;
+import business.organization.VeterinaryOrganization;
 import java.awt.CardLayout;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -97,13 +105,13 @@ public class sysAdminCreateEnterpriseJPanel extends javax.swing.JPanel {
         lblEnterpriseType.setBounds(80, 220, 100, 16);
 
         add(cmbNetwork);
-        cmbNetwork.setBounds(190, 90, 150, 22);
+        cmbNetwork.setBounds(190, 90, 150, 30);
 
         lblNetwork.setText("Network");
         add(lblNetwork);
         lblNetwork.setBounds(110, 90, 70, 16);
         add(txtCountry);
-        txtCountry.setBounds(190, 170, 170, 22);
+        txtCountry.setBounds(190, 170, 170, 30);
 
         lblCountry.setText("Country");
         add(lblCountry);
@@ -113,10 +121,10 @@ public class sysAdminCreateEnterpriseJPanel extends javax.swing.JPanel {
         add(lblEnterpriseName);
         lblEnterpriseName.setBounds(80, 130, 100, 16);
         add(txtEnterpriseName);
-        txtEnterpriseName.setBounds(190, 130, 170, 22);
+        txtEnterpriseName.setBounds(190, 130, 170, 30);
 
         add(cmbEnterpriseType);
-        cmbEnterpriseType.setBounds(190, 220, 150, 22);
+        cmbEnterpriseType.setBounds(190, 220, 150, 30);
     }// </editor-fold>//GEN-END:initComponents
 
     private void BackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackActionPerformed
@@ -149,6 +157,11 @@ public class sysAdminCreateEnterpriseJPanel extends javax.swing.JPanel {
                 throw new IllegalStateException("Unsupported enterprise type: " + type);
         }
 
+            if (!addDefaultOrganizations(enterprise)) {
+                JOptionPane.showMessageDialog(this, "The enterprise's organizations could not be created.", "Create Failed", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
         if (!network.getEnterpriseDirectory().addEnterprise(enterprise)) {
             JOptionPane.showMessageDialog(this,
                     "The enterprise could not be created.","Create Failed", JOptionPane.ERROR_MESSAGE);
@@ -161,6 +174,23 @@ public class sysAdminCreateEnterpriseJPanel extends javax.swing.JPanel {
         ((CardLayout) CardSequencePanel.getLayout())
                 .show(CardSequencePanel, "EnterpriseAdministration");
     }//GEN-LAST:event_btnUpdateActionPerformed
+
+    private boolean addDefaultOrganizations(Enterprise enterprise) {
+        switch (enterprise.getEnterpriseType()) {
+            case AnimalCare:
+                return addOrganization(enterprise, new MammalOrganization()) && addOrganization(enterprise, new ReptileOrganization()) && addOrganization(enterprise, new BirdOrganization());
+            case VeterinaryServices:
+                return addOrganization(enterprise, new VeterinaryOrganization()) && addOrganization(enterprise, new EmergencyMedicalOrganization());
+            case FacilitiesOperations:
+                return addOrganization(enterprise, new JanitorialOrganization()) && addOrganization(enterprise, new MaintenanceOrganization());
+            default:
+                return false;
+        }
+    }
+
+    private boolean addOrganization(Enterprise enterprise, Organization organization) {
+        return enterprise.getOrganizationDirectory().addOrganizaion(organization);
+    }
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
