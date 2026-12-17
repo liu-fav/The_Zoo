@@ -296,7 +296,6 @@ public class ConfigureABusiness {
 
         int roll = random.nextInt(100);
         RequestStatus status = roll < 45 ? RequestStatus.COMPLETED
-                : roll < 60 ? RequestStatus.IN_PROGRESS
                 : roll < 75 ? RequestStatus.ASSIGNED
                 : roll < 90 ? RequestStatus.PENDING
                 : roll < 96 ? RequestStatus.REJECTED
