@@ -135,12 +135,10 @@ public class enterpriseCreateAccountJPanel extends javax.swing.JPanel {
         add(lblConfirmPassword);
         lblConfirmPassword.setBounds(140, 290, 100, 16);
 
-        lblRole.setText("Role");
-        add(lblRole);
-        lblRole.setBounds(460, 110, 50, 16);
-
-        cmbRole.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { }));
         lblRole.setText("Staff Role");
+        add(lblRole);
+        lblRole.setBounds(460, 110, 60, 16);
+
         add(cmbRole);
         cmbRole.setBounds(520, 100, 170, 30);
     }// </editor-fold>//GEN-END:initComponents

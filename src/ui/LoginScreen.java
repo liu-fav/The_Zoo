@@ -10,6 +10,7 @@ import business.network.Network;
 import business.organization.Organization;
 import business.useraccount.UserAccount;
 import java.awt.CardLayout;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import ui.emergencymedical.emergencyMedicalMainScreen;
 import ui.enterprise.enterpriseMainScreen;
@@ -182,7 +183,8 @@ public class LoginScreen extends javax.swing.JPanel {
         }
 
         if (account == null) {
-            System.out.println("Invalid username or password.");
+            JOptionPane.showMessageDialog(this, "Invalid username or password.",
+                    "Login Failed", JOptionPane.ERROR_MESSAGE);
             return;
         }
 

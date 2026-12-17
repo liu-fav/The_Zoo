@@ -118,17 +118,15 @@ public class keeperViewQueueJPanel extends javax.swing.JPanel {
     }
 
     private void updateActionButtons() {
-        WorkRequest request = getSelectedOrganizationRequest();
+        WorkRequest request = getSelectedRequest();
         boolean canModifyOrganizationQueue = "ORGANIZATION".equals(queueView)
                 && useraccount != null;
+        boolean canCompleteTask = canModifyOrganizationQueue || ("ASSIGNED".equals(queueView) && useraccount != null);
         btnTakeTask.setEnabled(canModifyOrganizationQueue && isTakeable(request));
-        btnCompleteTask.setEnabled(canModifyOrganizationQueue && isTaken(request));
+        btnCompleteTask.setEnabled(canCompleteTask && isTaken(request));
     }
 
-    private WorkRequest getSelectedOrganizationRequest() {
-        if (keeperOrganization == null) {
-            return null;
-        }
+    private WorkRequest getSelectedRequest() {
         int selectedRow = UserAccountTable.getSelectedRow();
         if (selectedRow < 0) {
             return null;
@@ -138,7 +136,10 @@ public class keeperViewQueueJPanel extends javax.swing.JPanel {
         if (!(requestId instanceof Integer)) {
             return null;
         }
-        return keeperOrganization.getWorkQueue().findWorkRequest((Integer) requestId);
+        if ("ORGANIZATION".equals(queueView)) {
+            return keeperOrganization == null ? null : keeperOrganization.getWorkQueue().findWorkRequest((Integer) requestId);
+        }
+        return useraccount == null ? null : useraccount.getWorkQueue().findWorkRequest((Integer) requestId);
     }
     
     private boolean isKeeperRequest(WorkRequest request)  {
@@ -253,8 +254,8 @@ public class keeperViewQueueJPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_BackActionPerformed
 
     private void btnCompleteTaskActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCompleteTaskActionPerformed
-        WorkRequest request = getSelectedOrganizationRequest();
-        if (!isTaken(request) || !"ORGANIZATION".equals(queueView)) {
+        WorkRequest request = getSelectedRequest();
+        if (!isTaken(request) || (!"ORGANIZATION".equals(queueView) && !"ASSIGNED".equals(queueView))) {
             JOptionPane.showMessageDialog(this,"Select a task assigned to you before it was completed.","Task Not Assigned", JOptionPane.WARNING_MESSAGE);
             updateActionButtons();
             return;
@@ -266,7 +267,7 @@ public class keeperViewQueueJPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_btnCompleteTaskActionPerformed
 
     private void btnTakeTaskActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTakeTaskActionPerformed
-        WorkRequest request = getSelectedOrganizationRequest();
+        WorkRequest request = getSelectedRequest();
         if (!isTakeable(request) || !"ORGANIZATION".equals(queueView) || useraccount == null) {
             JOptionPane.showMessageDialog(this,"Select a pending, unassigned task to take.","Task Unavailable", JOptionPane.WARNING_MESSAGE);
             updateActionButtons();
